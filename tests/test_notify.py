@@ -85,7 +85,7 @@ def test_format_message_has_no_markdown_markup():
     assert "```" not in msg
 
 
-# --- channel_to_bot: only "assistant" routes off the default bot ---
+# --- channel_to_bot: assistant and the business lines route off the default bot ---
 
 def test_assistant_channel_maps_to_assistant_bot():
     # Per-job channel: assistant -> a direct DM to Tomáš via the assistant bot.
@@ -95,6 +95,12 @@ def test_assistant_channel_is_case_and_space_insensitive():
     # A stray "Assistant" / " assistant " in YAML must still route personally,
     # not silently fall back to broadcasting to every DevOps subscriber.
     assert channel_to_bot("  Assistant  ") == "assistant"
+
+@pytest.mark.parametrize("channel", ["lekarny", "hriste", " Hriste "])
+def test_business_line_channels_map_to_their_bot(channel):
+    # Telegram split by business line: a project's alerts go to its own chat,
+    # not the shared Devops one.
+    assert channel_to_bot(channel) == channel.strip().lower()
 
 @pytest.mark.parametrize("channel", ["", "default", "devops", "unknown"])
 def test_non_assistant_channels_keep_default_broadcast(channel):
