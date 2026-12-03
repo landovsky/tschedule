@@ -31,16 +31,21 @@ def resolve_notifier(notifier: str = DEFAULT_NOTIFIER) -> Optional[str]:
     return None
 
 
+# Bots the notify-tomas-telegram wrapper accepts besides devops (the default).
+BOTS = ("assistant", "lekarny", "hriste")
+
+
 def channel_to_bot(channel: str) -> str:
     """Map a tschedule channel to a wrapper bot identity.
 
     The wrapper takes a required <bot>: `devops` (sends no /notify channel param,
-    so the service routes to its default bot / broadcast) or `assistant`
-    (channel=assistant — a direct DM to Tomáš). Anything that isn't explicitly
-    the assistant routes to devops, so an empty/"default"/unknown channel keeps
-    today's broadcast behaviour.
+    so the service routes to its default bot / broadcast), `assistant` (a direct
+    DM to Tomáš), or a business line: `lekarny` (pharmacy), `hriste` (Hřiště).
+    Anything that isn't one of those routes to devops, so an empty/"default"/unknown
+    channel keeps today's broadcast behaviour.
     """
-    return "assistant" if channel.strip().lower() == "assistant" else "devops"
+    c = channel.strip().lower()
+    return c if c in BOTS else "devops"
 
 
 def send_notification(

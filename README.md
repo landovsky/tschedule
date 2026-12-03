@@ -115,8 +115,9 @@ jobs:
 Notifications are delivered through the [`devops-telegram`](https://devops-telegram.kopernici.cz)
 `/notify` service via the `notify-tomas-telegram` wrapper (no bot token lives in
 tschedule). `channel` picks the bot: omit it (or `default`/`devops`) to use the
-service's default bot, or set `assistant` to DM Tomáš directly via the Assistant
-bot. Per-job `channel` overrides the global default (see Configuration).
+service's default bot, set `assistant` to DM Tomáš directly via the Assistant
+bot, or `lekarny` / `hriste` for the pharmacy / Hřiště business chats (the wrapper
+must know the bot; any other value falls back to devops). Per-job `channel` overrides the global default (see Configuration).
 
 ### Cron → systemd calendar conversion
 
@@ -168,7 +169,7 @@ discovery:
 
 notify:
   enabled: true              # Master switch for job-result notifications
-  channel: ""                # Global default channel: "" / default / devops / assistant
+  channel: ""                # Global default channel: "" / default / devops / assistant / lekarny / hriste
   notifier: notify-tomas-telegram   # Wrapper command (found on PATH)
 ```
 
